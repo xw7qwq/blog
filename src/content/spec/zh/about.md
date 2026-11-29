@@ -54,17 +54,7 @@
 
 ## 关于这个网站
 
-### 组成
-
-本站源码和配套项目放在 [xw7qwq](https://github.com/xw7qwq) 组织下：
-
-| 项目 | 作用 | 和本站的关系 |
-| --- | --- | --- |
-| [blog](https://github.com/xw7qwq/blog) | 基于 Astro / Fuwari 的博客 | 保存文章、生成页面，接入下面介绍的公开 API |
-| [MacFlare](https://github.com/xw7qwq/macflare) | 采集并发布 Mac 的应用与音乐状态 | 为顶部导航提供应用图标和歌曲封面 |
-| [OJFlare](https://github.com/xw7qwq/oj) | 汇总多平台提交、比赛进度与 Rating | 为左侧最近提交和本页的 AC 贡献图提供数据 |
-| [CodeFlare](https://github.com/xw7qwq/solutions) | 整理算法源码、模板与提交归档 | 提供独立的代码检索和源码阅读页面，供题解和复盘引用 |
-| [.github](https://github.com/xw7qwq/.github) | 组织介绍、贡献指南与协作约定 | 统一各仓库的维护方式 |
+本站的文章、主题和构建配置都在 [blog 仓库](https://github.com/xw7qwq/blog)。
 
 ### 发布流程
 
@@ -92,18 +82,7 @@ Astro 生成静态页面，Fuwari 是主题，KaTeX 渲染公式，Pagefind 在�
 
 切换语言会完整加载目标页面，菜单、侧栏和搜索一起更新。不带语言前缀的根网址总是进入中文，想直接进英文可以收藏 [/en/](/en/)。旧的 `/about/` 和 `/archive/` 入口分别跳到中文的关于页和归档页。
 
-### 页面上的动态数据
-
-**MacFlare：应用与音乐。** Mac 上的原生采集程序记录当前应用和 Apple Music 状态，认证后上传到 Cloudflare Worker，存进 Workers KV。博客在浏览器里读取公开的 [`/api/now`](https://macflare.lucius7.dev/api/now) 和 [`/api/icons`](https://macflare.lucius7.dev/api/icons)，在标题旁显示应用图标，放歌时显示歌曲封面；悬停、聚焦或点击图标可以看到名称。显示的是最近一次公开的状态快照，过期或接口不可用时隐藏。API 和接入文档见 [MacFlare](https://macflare.lucius7.dev/)。
-
-**OJFlare：最近提交与 AC 贡献图。** OJFlare 的同步任务从 Codeforces、AtCoder、QOJ 和牛客整理练习记录，生成公开的 [`dashboard.json`](https://ojflare.lucius7.dev/data/dashboard.json)。博客用它显示两处内容：
-
-- **左侧最近提交**：按提交时间显示最近三条 Codeforces / AtCoder 的 AC 记录，点击直达原平台的提交页。同一题的多次 AC 会分别显示。
-- **本页下方的 AC 贡献图**：按 UTC+8 统计已收集记录中每天首次 AC 的题数。同一题只算最早通过的那天，可以按年份和平台筛选。
-
-两处共用一次数据请求，页面可见时定期刷新；数据有多新取决于 OJFlare 的同步和发布，实现见它的 [API 文档](https://github.com/xw7qwq/oj/blob/main/docs/API.md)。这些公开接口都在页面加载后才读取，所以文章的构建和阅读不依赖接口当时是否在线。
-
-**CodeFlare：源码归档。** 代码放在 [solutions](https://github.com/xw7qwq/solutions) 仓库，[面板的题解页](https://panel.lucius7.dev/oj/code/)按平台和目录展示，支持搜索和在线阅读。归档工具会借助 OJFlare 的题目、比赛和 AC 元数据来整理，再从能获取的来源补充提交信息和源码。仓库里也有模板、没写完的代码和没通过的尝试，所以文件数量不等于过题数。博客里的题解分析由我撰写，通过链接引用这里的代码；本站直接接入的数据 API 只有 MacFlare 和 OJFlare。
+博客曾用 MacFlare 在导航栏展示应用和音乐状态，用 OJFlare 在侧栏展示最近提交，并在本页按首次 AC 日期统计每日过题数。这些组件已关闭。
 
 ## 联系我
 

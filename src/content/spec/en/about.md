@@ -54,17 +54,7 @@ The changes mostly deal with concurrent tasks, state synchronization, and failur
 
 ## About this site
 
-### Components
-
-The site's source and supporting projects live in the [xw7qwq](https://github.com/xw7qwq) organization:
-
-| Project | Purpose | Role on this site |
-| --- | --- | --- |
-| [blog](https://github.com/xw7qwq/blog) | An Astro / Fuwari blog | Stores articles, builds pages, and integrates the public APIs described below |
-| [MacFlare](https://github.com/xw7qwq/macflare) | Publishes Mac application and music activity | Supplies the app icon and track artwork in the top navigation |
-| [OJFlare](https://github.com/xw7qwq/oj) | Collects submissions, contest progress, and ratings | Supplies recent submissions and this page's AC contribution calendar |
-| [CodeFlare](https://github.com/xw7qwq/solutions) | Archives solutions, templates, and submission records | Provides a separate searchable source browser that write-ups link to |
-| [.github](https://github.com/xw7qwq/.github) | Organization profile and shared guidelines | Documents how the repositories are maintained |
+The [blog repository](https://github.com/xw7qwq/blog) contains the articles, theme, and build configuration.
 
 ### Publishing
 
@@ -92,18 +82,7 @@ The **中文 / EN** buttons in the top navigation:
 
 A language switch fully loads the destination page, so menus, sidebars, and search update together. The root URL always opens Chinese; bookmark [/en/](/en/) to go straight to English. The legacy `/about/` and `/archive/` entry points redirect to the Chinese About and archive pages.
 
-### Live data on the page
-
-**MacFlare: apps and music.** A native collector on my Mac records the current app and Apple Music activity and sends authenticated updates to a Cloudflare Worker, which stores them in Workers KV. Your browser reads the public [`/api/now`](https://macflare.lucius7.dev/api/now) and [`/api/icons`](https://macflare.lucius7.dev/api/icons) endpoints to show an app icon beside the site title, plus track artwork while music is playing. Hover, focus, or tap an icon to see its name. These are the most recently published snapshots; they disappear when the state expires or the API is unavailable. API and integration docs are at [MacFlare](https://macflare.lucius7.dev/).
-
-**OJFlare: recent submissions and AC contributions.** OJFlare sync jobs collect solving records from Codeforces, AtCoder, QOJ, and Nowcoder and publish [`dashboard.json`](https://ojflare.lucius7.dev/data/dashboard.json). The blog uses it in two places:
-
-- **Recent submissions in the sidebar:** the latest three accepted Codeforces / AtCoder submissions by submission time, linking to the original submission pages. Repeat ACs on the same problem appear separately.
-- **The AC contribution calendar below this page:** the number of problems first accepted each day in UTC+8, based on the collected history. Each problem counts only on its earliest AC date. You can filter by year and platform.
-
-Both share one data request and refresh periodically while the page is visible. Freshness depends on OJFlare's sync and publishing; see its [API documentation](https://github.com/xw7qwq/oj/blob/main/docs/API.md). These public APIs are read only after the page loads, so building and reading articles does not depend on them being online.
-
-**CodeFlare: source archive.** The code lives in the [solutions](https://github.com/xw7qwq/solutions) repository, and the [panel's solutions page](https://panel.lucius7.dev/oj/code/) shows it by platform and directory, with search and an online reader. Its archive tools use OJFlare's problem, contest, and AC metadata to organize imports, then fill in submission records and source code from available sources. The archive also holds templates, unfinished code, and failed attempts, so its file count is not a solved-problem count. I write the blog's solution analyses myself and link to the code here; the only data APIs this site integrates directly are MacFlare and OJFlare.
+The blog previously used MacFlare to show app and music activity in the navigation and OJFlare to show recent submissions in the sidebar and daily first-AC counts on this page. These widgets are now disabled.
 
 ## Get in touch
 
