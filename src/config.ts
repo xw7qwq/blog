@@ -88,7 +88,7 @@ export const licenseConfig: LicenseConfig = {
 };
 
 export const macFlareConfig: MacFlareConfig = {
-	enable: true,
+	enable: false,
 	baseUrl: "https://macflare.lucius7.dev",
 };
 
