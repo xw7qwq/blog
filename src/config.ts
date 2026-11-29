@@ -9,6 +9,11 @@ import type {
 } from "./types/config";
 import { LinkPreset } from "./types/config";
 
+export const siteLinks = {
+	blog: "https://blog.lucius7.cn/",
+	github: "https://github.com/xw7qwq",
+} as const;
+
 const avatarUrl = "https://q1.qlogo.cn/g?b=qq&nk=3012967200&s=640";
 
 export const siteConfig: SiteConfig = {
@@ -47,7 +52,7 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.About,
 		{
 			name: "GitHub",
-			url: "https://github.com/xw7qwq", // Internal links should not include the base path, as it is automatically added
+			url: siteLinks.github,
 			external: true, // Show an external link icon and will open in a new tab
 		},
 	],
@@ -93,7 +98,7 @@ export const macFlareConfig: MacFlareConfig = {
 };
 
 export const ojFlareConfig: OJFlareConfig = {
-	enable: true,
+	enable: false,
 	baseUrl: "https://ojflare.lucius7.dev",
 };
 
